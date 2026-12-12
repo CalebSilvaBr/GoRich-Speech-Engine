@@ -11,7 +11,7 @@ GoRich maintains an independent distribution and integration of Pronunciada. The
 
 ## Upstream intake
 
-The workflow **GoRich - upstream monitor** runs weekly when GitHub Actions and scheduled workflows are enabled on this fork. It is read-only, compares the accepted upstream revision in the lock to upstream main, and emits a summary and a failing check if newer or different source exists. A differing revision is an update signal, not approval.
+The workflow **GoRich - upstream monitor** runs weekly when GitHub Actions and scheduled workflows are enabled on this fork. It is read-only, compares the accepted upstream revision in the lock to upstream main, and emits a summary and warning if newer or different source exists. A successful check means the comparison ran successfully, not that the revisions match or that new code is approved. Actual comparison errors still fail the workflow. The monitor also runs when its workflow or engine lock changes on main.
 
 For every update:
 1. Create a candidate branch from the pinned baseline and merge the desired upstream revision there. Preserve Git ancestry and upstream licenses.

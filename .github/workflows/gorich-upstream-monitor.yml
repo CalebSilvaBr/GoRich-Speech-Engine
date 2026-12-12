@@ -1,6 +1,11 @@
 name: GoRich - upstream monitor
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gorich-upstream-monitor.yml"
+      - "gorich/engine.lock.json"
   schedule:
     - cron: "23 12 * * 1"
 
@@ -30,13 +35,13 @@ jobs:
           [[ "$approved" =~ ^[a-f0-9]{40}$ && "$latest" =~ ^[a-f0-9]{40}$ ]]
           {
             echo '## Upstream revision'
-            echo "- Reviewed baseline: `$approved`"
-            echo "- Upstream main: `$latest`"
+            printf -- '- Reviewed baseline: `%s`\n' "$approved"
+            printf -- '- Upstream main: `%s`\n' "$latest"
             echo "- [Compare changes](https://github.com/moglearn/pronunciada/compare/$approved...$latest)"
           } >> "$GITHUB_STEP_SUMMARY"
           if [[ "$approved" != "$latest" ]]; then
             echo '::warning::Upstream has changed; review and test a candidate before updating the pin.'
             echo 'Update review required. No source, release or assets changed.' >> "$GITHUB_STEP_SUMMARY"
-            exit 1
+            exit 0
           fi
           echo 'No upstream changes since the approved pin.' >> "$GITHUB_STEP_SUMMARY"
