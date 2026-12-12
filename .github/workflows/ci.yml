@@ -12,6 +12,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.repository == 'moglearn/pronunciada' || github.event_name == 'pull_request'
     name: tests (ubuntu-latest, py${{ matrix.python }})
     # The Mac test runs once a day in mac.yml: GitHub often has no Mac machine free and cancels the job,
     # which would mark this run, and the README badge, as failed.

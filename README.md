@@ -1,3 +1,9 @@
+# GoRich Speech Engine
+
+**An independently maintained fork of [Pronunciada](https://github.com/moglearn/pronunciada).** The original project, model authors, data sources and their respective licenses retain their attribution. The GoRich release and upstream synchronization policy is in [gorich/README.md](gorich/README.md). The original README is preserved below.
+
+---
+
 <p align="center">
   <img src="docs/assets/banner-52mb.jpg" alt="Pronunciada: state-of-the-art pronunciation assessment in a 52 MB model. The waveform of a learner saying 'It was a beautiful day for a float', cut at the word boundaries, with the probability given to each word." width="100%">
 </p>

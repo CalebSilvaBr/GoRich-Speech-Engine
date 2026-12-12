@@ -1,0 +1,42 @@
+name: GoRich - upstream monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 12 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gorich-upstream-monitor
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    if: github.repository == 'CalebSilvaBr/GoRich-Speech-Engine'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: gorich
+      - name: Compare approved revision to upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          approved="$(python3 -c 'import json; print(json.load(open("gorich/engine.lock.json"))["upstream"]["revision"])')"
+          latest="$(git ls-remote --exit-code https://github.com/moglearn/pronunciada.git refs/heads/main | cut -f1)"
+          [[ "$approved" =~ ^[a-f0-9]{40}$ && "$latest" =~ ^[a-f0-9]{40}$ ]]
+          {
+            echo '## Upstream revision'
+            echo "- Reviewed baseline: `$approved`"
+            echo "- Upstream main: `$latest`"
+            echo "- [Compare changes](https://github.com/moglearn/pronunciada/compare/$approved...$latest)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$approved" != "$latest" ]]; then
+            echo '::warning::Upstream has changed; review and test a candidate before updating the pin.'
+            echo 'Update review required. No source, release or assets changed.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo 'No upstream changes since the approved pin.' >> "$GITHUB_STEP_SUMMARY"

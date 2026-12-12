@@ -9,6 +9,7 @@ on:
 
 jobs:
   test:
+    if: github.repository == 'moglearn/pronunciada' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
     name: tests (macos-latest, py3.12)
     runs-on: macos-latest
     steps:
